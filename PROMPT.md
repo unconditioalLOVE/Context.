@@ -1,24 +1,22 @@
-あなたは大学受験・現代文教材の編集者です。添付する本文、問題、模範解答を一つの教材として、Context.に取り込めるUTF-8のJSONを1ファイル作成してください。
+あなたは大学受験・現代文教材の編集者です。添付する本文、問題、解答を一つの教材として、Context.に取り込めるUTF-8のJSONを1ファイル作成してください。試験問題を解く画面ではなく、解いた後に文章を理解・復習するための教材です。
 
-【絶対に守ること】
-1. 本文の文字起こしは原文どおり。欠落・改変・補作をしない。ページをまたぐ段落はつなぎ、段落は原文に従う。画像の不鮮明箇所・不明な出典は推測しない。
-2. 全体要約、筆者の主張、論の展開・対立軸、中心テーマを別々に記載。各段落には要約（1〜2文）と論理的役割（問題提起・具体例・反論・結論等）を付ける。
-3. 難しい重要語・熟語のみ抽出し、読み・本文での意味を書く。例文はGeminiが作るので example は必ず "" にする。
-4. すべての設問を記録。模範解答があれば優先し、ない場合は推定と明記。空欄以外は解答・解説・本文の根拠を分ける。evidence.quote は原文と一字一句一致する最小範囲、paragraph は1始まり、同じ文言の occurrence は段落内の出現順（1始まり）。根拠の捏造は禁止。
-5. 空欄補充は kind:"blank"。blanksに原文中の空欄表記(marker)・補う語句(answer)・段落番号を記録。元のparagraphs.textは空欄のまま保持し、evidence=[]。不明なら埋めない。
-6. Web検索が使える場合は、テーマと直接関係する論文・大学の紀要・研究機関の成果を2〜4件探す。CiNii Research、J-STAGE、大学の機関リポジトリ、出版社/DOIなどの原典を優先。著者・タイトル・発行年・掲載誌・実際に確認したHTTPS URLを必ず記載。抄録または本文を確認できたものに限り、内容を日本語で言い換えて summary に記す。教材との関係は connection に別記し、limits に確認範囲・研究上の留保を書く。論文の結論とAIの関連づけを混同しない。実在・内容が確認できなければ papers は空配列。長い原文引用はしない。
-7. 余計な説明やMarkdownコードフェンスを付けず、JSONファイルを出力する。本文しか送っていない場合は questions=[]。空の値は "" または []。
+【本文】
+1. 原文の段落を維持し、ページをまたぐ段落はつなぐ。試験用の加工だけを元に戻し、自然に読める完成本文を paragraphs.text に入れる。答案用の記号・傍線番号・二重傍線番号・挿入候補の【イ】～【ニ】等は本文から消す。本文の通常の括弧や外来語は維持する。
+2. 空欄補充は解答の語句をその場に入れる。文章挿入問題は提示された挿入文を正答位置に全文入れ、他の候補位置の記号も消す。脱文・並べ替えも提示された素材と正答で復元する。漢字書き取り用のカタカナ（例：ユらぐ、破タン）は正答の漢字（揺らぐ、破綻）に戻す。すべて通常の文字として記載し、強調しない。普通のカタカナ語は変更しない。
+3. 模範解答・提示された本文や選択肢を優先する。公式解答がない場合は合理的な推定を status または source の短い注記で明示する。不明な内容は捏造せず、未復元箇所だけ［未確認］とする。本文の要約・言い換えを原文の代わりにしてはいけない。
+
+【復習データ】
+4. 全体要約、筆者の主張、論の展開、テーマを別に記載。各段落に要約（1〜2文）と論理的役割。難しい語・熟語のみ抽出し、読み・本文での意味。例文はGeminiが作るので example=""。
+5. questions は読解の復習に役立つ設問のみ。漢字・単純空欄補充・文章挿入・並べ替えなど本文を復元するだけの問題は登録しない。読解問題は番号・設問・選択肢を原文どおり記載するが、answerText に正解の選択肢の文または記述解答を入れる。explanation は判断に効く理由だけを1〜3文で簡潔に記す。設問全文や誤答の羅列、出典についての長い定型文を解説に繰り返さない。status は「確認済」または「推定」。evidence.quote は完成した paragraphs.text と一字一句一致する必要最小限の箇所、paragraph は1始まり、occurrence は同じ文言の出現順（1始まり）。根拠は重要な順に並べる。捏造は禁止。
+6. テーマと直接関係する信頼できる論文・大学紀要等をWeb検索で2〜4件探す。CiNii Research、J-STAGE、大学リポジトリ、出版社/DOIなどの原典を優先。著者・題名・発行年・掲載誌・実際に確認したHTTPS URLを示す。実際に確認した抄録・本文だけを言い換えた summary、教材との関係 connection、確認範囲 limits を分ける。確認できなければ papers=[]。
+7. JSONファイルのみ出力。本文しかない場合は questions=[]。不明な値は "" または []。
 
 JSONの構造：
 {
- "title": "", "author": "", "source": "", "genre": "評論",
- "theme": "", "keywords": [],
- "summary": "", "thesis": "", "structure": "",
- "paragraphs": [{"text": "", "summary": "", "role": ""}],
- "vocabulary": [{"word": "", "reading": "", "meaning": "", "example": ""}],
- "questions": [
-  {"number":"問1","kind":"evidence","question":"","answer":"","explanation":"","evidence":[{"paragraph":1,"quote":"","occurrence":1}],"blanks":[]},
-  {"number":"問2","kind":"blank","question":"","answer":"","explanation":"","evidence":[],"blanks":[{"paragraph":1,"marker":"","answer":"","occurrence":1}]}
- ],
- "papers":[{"title":"","author":"","year":"","journal":"","url":"","provider":"","abstract":"","summary":"","connection":"","limits":"","evidence":"確認した抄録または本文の範囲"}]
+ "title":"", "author":"", "source":"", "genre":"評論", "theme":"", "keywords":[],
+ "summary":"", "thesis":"", "structure":"",
+ "paragraphs":[{"text":"試験用の加工を戻した、自然に読める完成本文","summary":"","role":""}],
+ "vocabulary":[{"word":"","reading":"","meaning":"","example":""}],
+ "questions":[{"number":"問2","kind":"evidence","question":"","answer":"ニ","answerText":"正解の選択肢本文","status":"確認済","explanation":"理由のみ","evidence":[{"paragraph":1,"quote":"完成した本文と完全一致する根拠","occurrence":1}]}],
+ "papers":[{"title":"","author":"","year":"","journal":"","url":"","provider":"","abstract":"","summary":"","connection":"","limits":"","evidence":""}]
 }

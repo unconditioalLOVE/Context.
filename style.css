@@ -211,3 +211,27 @@
 .reading-scroll .answer-evidence{background:var(--highlight);color:inherit}
 .question-dialog-text{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:600px){#reader{padding:10px 12px 40px}#reader .doc-head h1{font-size:21px}#reader .tabs button{font-size:11px;padding:9px 3px;min-width:0}#reader .evidence-bar{gap:4px}#reader .evidence-bar button{padding:4px 7px;min-height:32px;font-size:12px}.reading-flow{font-size:clamp(13px,var(--font),16px)}.is-vertical .reading-flow{height:clamp(320px,57svh,540px);padding:12px 10px}}
+
+/* Compact review reading and a direct selection action. */
+#reader .doc-head{padding:5px 0 9px}
+#docMeta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px}
+#docTheme{white-space:nowrap;max-width:100%;text-overflow:ellipsis;overflow:hidden;padding:3px 8px;margin-top:6px;font-size:11px}
+#reader .tabs{margin-bottom:6px}
+.continuous-tools{margin-bottom:2px;gap:5px}
+#reader .evidence-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;margin-bottom:3px}
+#reader .evidence-bar::-webkit-scrollbar{display:none}
+#reader .evidence-bar button{flex:none;white-space:nowrap;min-height:30px;padding:3px 7px;font-size:11px}
+.reading-scroll{margin-top:5px}
+.reading-flow,.is-vertical .reading-flow{line-height:1.72;user-select:text;-webkit-user-select:text}
+.reading-paragraph{user-select:text;-webkit-user-select:text}
+.compact-question{display:grid;gap:5px}
+.compact-question .label{margin-top:10px;font-size:12px}
+.compact-question .question-dialog-text{font-size:14px;line-height:1.65;margin:0 0 5px}
+.compact-question .correct-answer{font-weight:650}
+.compact-question .evidence-jump{margin-top:8px;width:100%;min-height:42px}
+.question-manage{margin-top:8px;color:var(--muted);font-size:11px}
+.question-manage summary{cursor:pointer}
+#selectionBar{z-index:8;max-width:95%;min-width:0}
+#selectionWord{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#selectionAdd{flex:none}
+@media(max-width:600px){#reader{padding:8px 10px 24px}#reader .doc-head h1{font-size:19px;margin:3px 0}#reader .tabs button{padding:7px 2px;font-size:11px;min-height:36px}.continuous-tools button{font-size:11px;min-height:29px;padding:2px 6px}.reading-flow{font-size:clamp(12px,var(--font),14px)}.is-vertical .reading-flow{height:clamp(340px,61svh,620px);padding:10px 9px}}
