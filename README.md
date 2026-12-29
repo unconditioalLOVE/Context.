@@ -21,3 +21,6 @@ Crossref REST APIのジャーナル論文情報を検索。任意のCiNii Resear
 - [Gemini API](https://ai.google.dev/gemini-api/docs)
 
 APIキーはユーザーが自身の利用枠を確認し、必要な操作でだけ送信します。外部AIサービスの費用は保証しません。
+
+## 設問と解答根拠
+本文・問題・解答の複数ファイルをまとめてAIでJSON化できます。問題は questions 配列に分け、非空欄問題は paragraph (1から)・quote（原文と完全一致）・occurrence を指定。問題ごとに本文で根拠を強調します。空欄問題は kind: blank, blanks: [{paragraph,marker,answer,occurrence}] を指定し、保存された原文を変えず表示時に補充します。補充箇所は普通の本文として表示し、位置が確認できない場合は自動で埋めません。
