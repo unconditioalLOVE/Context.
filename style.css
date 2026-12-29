@@ -188,3 +188,26 @@
 :root[data-theme=dark] #ctxDeck .review-card,:root[data-theme=dark] #ctxDeck .turn.review-card>.face{border-color:#e8cfdd}
 :root[data-theme=dark] #ctxDeck .pin-hole::before{background:#4a3642;border-color:#795b6f}
 :root[data-theme=dark] #ctxDeck .pin-hole[aria-pressed=true]::before{background:#e8cfdd;border-color:#e8cfdd}
+
+/* Continuous Japanese exam-paper layout. Overflow is confined to the reading viewport. */
+#reader{width:100%; min-width:0}
+#docTitle,#docMeta,#docTheme{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+#docMeta{font-size:12px;line-height:1.6;white-space:pre-wrap}
+#reader .doc-head{padding:10px 0 13px}
+#readerContent{min-width:0;max-width:100%}
+.continuous-tools{align-items:center;justify-content:space-between;margin-bottom:6px}
+.continuous-tools button{font-size:12px;padding:4px 8px;min-height:32px}
+.reading-scroll{background:var(--paper);border:1px solid var(--line);border-radius:12px;max-width:100%;width:100%;min-width:0;overflow-x:auto;contain:inline-size;overscroll-behavior-inline:contain;margin-top:10px}
+.reading-scroll.is-vertical{direction:rtl;overflow-y:hidden;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.reading-flow{direction:ltr;padding:17px 15px;font-family:"Yu Mincho","Hiragino Mincho ProN","Hiragino Mincho Pro","Noto Serif JP",serif;font-size:clamp(14px,var(--font),18px);line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);user-select:text}
+.is-vertical .reading-flow{writing-mode:vertical-rl;text-orientation:mixed;height:clamp(320px,60svh,620px);width:max-content;max-width:none;min-width:100%;padding:15px 15px 18px;line-height:1.9;overflow-wrap:normal}
+.reading-paragraph{margin:0;text-indent:1em;font-weight:400;line-height:inherit}
+.reading-paragraph[data-unmatched-blanks]:after{content:'［未確認の空欄あり］';color:var(--muted);font-size:10px}
+.reading-question-heading{margin:1.2em 0 .4em;font-size:1em;font-weight:700;letter-spacing:0}
+.is-vertical .reading-question-heading{margin:0 1em 0 .4em}
+.reading-question{margin:0 0 .75em;font-size:.93em;line-height:inherit;white-space:pre-wrap}
+.is-vertical .reading-question{margin:0 0 0 .55em}
+.reading-question-number{display:inline;writing-mode:inherit;min-height:0;min-width:0;border:0;border-radius:0;padding:0 .15em;background:none;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.1em;cursor:pointer}
+.reading-scroll .answer-evidence{background:var(--highlight);color:inherit}
+.question-dialog-text{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){#reader{padding:10px 12px 40px}#reader .doc-head h1{font-size:21px}#reader .tabs button{font-size:11px;padding:9px 3px;min-width:0}#reader .evidence-bar{gap:4px}#reader .evidence-bar button{padding:4px 7px;min-height:32px;font-size:12px}.reading-flow{font-size:clamp(13px,var(--font),16px)}.is-vertical .reading-flow{height:clamp(320px,57svh,540px);padding:12px 10px}}
